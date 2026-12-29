@@ -1,0 +1,1241 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epsilon Community | Registration</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --red:#d71920;
+    --black:#151515;
+    --gray:#777;
+    --light:#f5f5f5;
+    --border:#e7e7e7;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'Inter',sans-serif;
+    background:#fff;
+    color:var(--black);
+    line-height:1.6;
+}
+
+header {
+    width:100%;
+    padding:22px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.logo {
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.logo span {
+    color:var(--red);
+}
+
+.header-right {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.status {
+    font-size:10px;
+    font-weight:700;
+    color:var(--red);
+    border:1px solid #f0b9bb;
+    padding:6px 12px;
+    border-radius:30px;
+}
+
+.language-toggle {
+    background:var(--black);
+    color:white;
+    border:1px solid var(--black);
+    padding:9px 13px;
+    border-radius:6px;
+    font-size:10px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.language-toggle:hover {
+    background:var(--red);
+    border-color:var(--red);
+}
+
+.hero {
+    padding:65px 20px 45px;
+    text-align:center;
+    background:linear-gradient(180deg,#fff,#fafafa);
+}
+
+.hero small {
+    color:var(--red);
+    font-weight:800;
+    letter-spacing:3px;
+    font-size:11px;
+}
+
+.hero h1 {
+    font-size:clamp(32px,5vw,52px);
+    font-weight:800;
+    letter-spacing:-2px;
+    margin:15px 0;
+}
+
+.hero h1 span {
+    color:var(--red);
+}
+
+.hero p {
+    max-width:550px;
+    margin:auto;
+    color:var(--gray);
+    font-size:14px;
+}
+
+.container {
+    max-width:760px;
+    margin:0 auto;
+    padding:25px 20px 70px;
+}
+
+.progress-info {
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--gray);
+    margin-bottom:10px;
+}
+
+.progress {
+    width:100%;
+    height:5px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:30px;
+}
+
+.progress-bar {
+    width:0%;
+    height:100%;
+    background:var(--red);
+    transition:.3s;
+}
+
+.form-card {
+    border:1px solid var(--border);
+    padding:30px;
+    border-radius:13px;
+    background:#fff;
+    box-shadow:0 8px 35px rgba(0,0,0,.035);
+}
+
+.section-title {
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.section-desc {
+    color:var(--gray);
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+.field {
+    margin-bottom:20px;
+}
+
+label {
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+input,select,textarea {
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    background:#fafafa;
+    border-radius:7px;
+    outline:none;
+    font-family:inherit;
+    font-size:13px;
+    transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus {
+    border-color:var(--red);
+    background:white;
+}
+
+textarea {
+    min-height:90px;
+    resize:vertical;
+}
+
+.options {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.option {
+    border:1px solid var(--border);
+    padding:13px;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:12px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.option:hover {
+    border-color:var(--red);
+}
+
+.option input {
+    width:auto;
+    margin-right:7px;
+    accent-color:var(--red);
+}
+
+.question-box {
+    background:#fafafa;
+    border-left:3px solid var(--red);
+    padding:17px;
+    border-radius:5px;
+    margin-bottom:17px;
+}
+
+.question-number {
+    font-size:10px;
+    font-weight:800;
+    color:var(--red);
+    letter-spacing:1px;
+    margin-bottom:7px;
+}
+
+.question-box p {
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.buttons {
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+}
+
+button {
+    cursor:pointer;
+    border:none;
+    font-family:inherit;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn-main {
+    background:var(--red);
+    color:white;
+    padding:14px 20px;
+    border-radius:7px;
+    flex:1;
+    font-size:12px;
+}
+
+.btn-main:hover {
+    background:#ae1016;
+}
+
+.btn-secondary {
+    background:#eee;
+    color:#222;
+    padding:14px 20px;
+    border-radius:7px;
+    font-size:12px;
+}
+
+.hidden {
+    display:none !important;
+}
+
+/* REQUIREMENTS */
+
+.requirements {
+    background:#fafafa;
+    border:1px solid var(--border);
+    border-left:3px solid var(--red);
+    border-radius:8px;
+    padding:18px;
+    margin:20px 0;
+}
+
+.requirements h3 {
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.requirements ul {
+    padding-left:20px;
+    font-size:12px;
+    color:#555;
+}
+
+.requirements li {
+    margin-bottom:8px;
+}
+
+.agreement {
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-size:11px;
+    margin-top:18px;
+    cursor:pointer;
+}
+
+.agreement input {
+    width:16px;
+    height:16px;
+    flex-shrink:0;
+    margin-top:2px;
+    accent-color:var(--red);
+}
+
+/* RESULT */
+
+.result {
+    text-align:center;
+    padding:20px 5px;
+}
+
+.success-icon {
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#fff0f0;
+    color:var(--red);
+    display:grid;
+    place-items:center;
+    font-size:30px;
+    margin:0 auto 20px;
+}
+
+.result h2 {
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.result p {
+    font-size:13px;
+    color:var(--gray);
+}
+
+.summary {
+    text-align:left;
+    background:#fafafa;
+    padding:18px;
+    border-radius:8px;
+    margin:25px 0;
+    overflow-wrap:anywhere;
+}
+
+.summary p {
+    margin:7px 0;
+    font-size:12px;
+}
+
+.screenshot-note {
+    background:#fff5f5;
+    border:1px solid #f0cccc;
+    border-radius:8px;
+    padding:18px;
+    margin:20px 0;
+    text-align:left;
+}
+
+.screenshot-note strong {
+    color:var(--red);
+    font-size:12px;
+}
+
+.screenshot-note p {
+    font-size:11px;
+    margin-top:5px;
+}
+
+.whatsapp {
+    display:block;
+    text-decoration:none;
+    text-align:center;
+    background:var(--black);
+    color:white;
+    padding:16px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:800;
+}
+
+.whatsapp:hover {
+    background:var(--red);
+}
+
+.note {
+    font-size:10px !important;
+    color:var(--gray);
+    margin-top:14px;
+}
+
+footer {
+    text-align:center;
+    border-top:1px solid var(--border);
+    padding:25px;
+    font-size:11px;
+    color:var(--gray);
+}
+
+footer strong {
+    color:var(--red);
+}
+
+#translate_element {
+    display:none;
+}
+
+/* PRINT SCREENSHOT / PDF */
+
+@media print {
+    header,.hero,footer,.progress,
+    .progress-info,.screenshot-note,
+    .whatsapp,.note {
+        display:none !important;
+    }
+
+    body {
+        background:white;
+    }
+
+    .container {
+        padding:0;
+        max-width:100%;
+    }
+
+    .form-card {
+        box-shadow:none;
+        border:none;
+    }
+
+    #result {
+        display:block !important;
+    }
+
+    .summary {
+        border:1px solid #ddd;
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        padding:18px 5%;
+    }
+
+    .hero {
+        padding-top:45px;
+    }
+
+    .form-card {
+        padding:21px 16px;
+    }
+
+    .options {
+        grid-template-columns:1fr;
+    }
+
+    .buttons {
+        flex-direction:column;
+    }
+
+    .header-right {
+        flex-wrap:wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">EPSILON<span>.</span></div>
+
+    <div class="header-right">
+        <div class="status">REGISTRATION OPEN</div>
+
+        <button
+            id="languageToggle"
+            class="language-toggle"
+            onclick="toggleLanguage()">
+            ENGLISH MODE: OFF
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <small>EPSILON COMMUNITY ID PH</small>
+
+    <h1>Build Your <span>Future.</span></h1>
+
+    <p>
+        Bergabunglah bersama komunitas teknologi Epsilon.
+        Kembangkan kemampuan, berbagi pengetahuan,
+        dan bangun pengalaman bersama.
+    </p>
+</section>
+
+<main class="container">
+
+    <div class="progress-info">
+        <span>Registration Form</span>
+        <span id="progressText">Step 1 of 3</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="registrationForm">
+
+        <!-- STEP 1 -->
+
+        <div class="form-card step" id="step1">
+
+            <h2 class="section-title">Personal Information</h2>
+
+            <p class="section-desc">
+                Lengkapi informasi dasar untuk pendaftaran.
+            </p>
+
+            <div class="field">
+                <label>Nama Lengkap *</label>
+                <input type="text" id="name"
+                placeholder="Masukkan nama lengkap" required>
+            </div>
+
+            <div class="field">
+                <label>Username / Nickname *</label>
+                <input type="text" id="username"
+                placeholder="Contoh: EpsilonUser" required>
+            </div>
+
+            <div class="field">
+                <label>Usia *</label>
+                <input type="number" id="age"
+                min="10" max="100"
+                placeholder="Masukkan usia" required>
+            </div>
+
+            <div class="field">
+                <label>Asal Kota *</label>
+                <input type="text" id="city"
+                placeholder="Kota / Kabupaten" required>
+            </div>
+
+            <div class="field">
+                <label>Kontak WhatsApp *</label>
+                <input type="tel" id="phone"
+                placeholder="Contoh: 628xxxxxxxxxx" required>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="btn-main"
+                onclick="nextStep(1)">
+                    CONTINUE →
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+
+        <div class="form-card step hidden" id="step2">
+
+            <h2 class="section-title">Choose Your Field</h2>
+
+            <p class="section-desc">
+                Pilih bidang teknologi yang ingin kamu pelajari.
+            </p>
+
+            <div class="field">
+                <label>Bidang Pilihan *</label>
+
+                <div class="options">
+
+                    <label class="option">
+                        <input type="radio" name="field"
+                        value="Programmer" required>
+                        Programmer
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="field"
+                        value="AI Developer">
+                        AI Developer
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="field"
+                        value="Cyber Security">
+                        Cyber Security
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="field"
+                        value="Attacker / Red Team">
+                        Attacker / Red Team
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="field"
+                        value="Defense Team / Blue Team">
+                        Defense Team / Blue Team
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="field"
+                        value="Cloud Server Developer">
+                        Cloud Server Developer
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="field"
+                        value="Fullstack Developer">
+                        Fullstack Developer
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="field"
+                        value="Other">
+                        Lainnya
+                    </label>
+
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Pengalaman Teknologi</label>
+
+                <select id="experience" required>
+                    <option value="">Pilih pengalaman</option>
+                    <option>Pemula / Beginner</option>
+                    <option>Menengah / Intermediate</option>
+                    <option>Mahir / Advanced</option>
+                    <option>Professional</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Perangkat yang digunakan</label>
+
+                <select id="device">
+                    <option value="">Pilih perangkat</option>
+                    <option>Laptop / PC</option>
+                    <option>Smartphone</option>
+                    <option>Laptop dan Smartphone</option>
+                    <option>Lainnya</option>
+                </select>
+            </div>
+
+            <div class="buttons">
+
+                <button type="button" class="btn-secondary"
+                onclick="prevStep(2)">
+                    ← BACK
+                </button>
+
+                <button type="button" class="btn-main"
+                onclick="nextStep(2)">
+                    CONTINUE →
+                </button>
+
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+
+        <div class="form-card step hidden" id="step3">
+
+            <h2 class="section-title">Random Questions</h2>
+
+            <p class="section-desc">
+                Jawab 5 pertanyaan berikut untuk mengenal calon anggota.
+                Pertanyaan diacak setiap halaman dimuat.
+            </p>
+
+            <div id="questions"></div>
+
+            <div class="field">
+                <label>Alasan bergabung dengan Epsilon *</label>
+
+                <textarea id="reason"
+                placeholder="Ceritakan alasan kamu..."
+                required></textarea>
+            </div>
+
+            <div class="field">
+                <label>Apakah kamu bersedia mengikuti peraturan komunitas?</label>
+
+                <select id="rules" required>
+                    <option value="">Pilih jawaban</option>
+                    <option value="Ya, bersedia">Ya, bersedia</option>
+                    <option value="Tidak">Tidak</option>
+                </select>
+            </div>
+
+            <!-- REQUIREMENTS -->
+
+            <div class="requirements">
+
+                <h3>REGISTRATION REQUIREMENTS</h3>
+
+                <ul>
+                    <li>Memberikan informasi identitas yang benar.</li>
+
+                    <li>Menjaga nama baik Epsilon Community.</li>
+
+                    <li>Dilarang melakukan bullying, spam,
+                    penipuan, dan tindakan merugikan anggota lain.</li>
+
+                    <li>Dilarang menyebarkan konten 18+.</li>
+
+                    <li>Wajib menghormati seluruh anggota
+                    dan administrator.</li>
+
+                    <li>Aktivitas cyber security harus dilakukan
+                    secara etis dan hanya pada sistem yang memiliki izin.</li>
+
+                    <li>Wajib mengikuti peraturan komunitas.</li>
+
+                    <li>Setelah pendaftaran selesai, wajib mengambil
+                    screenshot halaman konfirmasi.</li>
+                </ul>
+
+                <label class="agreement">
+                    <input type="checkbox" id="agreement" required>
+
+                    <span>
+                        Saya telah membaca, memahami, dan menyetujui
+                        seluruh persyaratan Epsilon Community.
+                    </span>
+                </label>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="button" class="btn-secondary"
+                onclick="prevStep(3)">
+                    ← BACK
+                </button>
+
+                <button type="submit" class="btn-main">
+                    SUBMIT REGISTRATION
+                </button>
+
+            </div>
+        </div>
+
+    </form>
+
+    <!-- RESULT -->
+
+    <div class="form-card hidden" id="result">
+
+        <div class="result">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Registration Completed</h2>
+
+            <p>
+                Data pendaftaran berhasil diproses di browser.
+                Silakan lanjutkan dengan bergabung ke grup resmi.
+            </p>
+
+            <div class="summary" id="summary"></div>
+
+            <!-- SCREENSHOT INSTRUCTION -->
+
+            <div class="screenshot-note">
+
+                <strong>REGISTRATION PROOF REQUIRED</strong>
+
+                <p>
+                    Pendaftaran telah selesai. Silakan screenshot
+                    halaman konfirmasi ini sebagai bukti pendaftaran.
+                    Simpan screenshot dan kirimkan kepada administrator
+                    Epsilon Community jika diminta.
+                </p>
+
+                <button type="button"
+                class="btn-main"
+                style="width:100%;margin-top:12px"
+                onclick="window.print()">
+
+                    SAVE / PRINT CONFIRMATION
+
+                </button>
+
+            </div>
+
+            <a
+                href="https://chat.whatsapp.com/FrQdT9NWtfV6c2C7SvQPQB"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp">
+
+                JOIN WHATSAPP GROUP →
+
+            </a>
+
+            <p class="note">
+                Pastikan kamu sudah mengisi data dengan benar.
+                Pendaftaran ini belum tersimpan ke database server.
+            </p>
+
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 <strong>EPSILON COMMUNITY ID PH</strong>
+    <br>
+    Technology • Development • Community
+</footer>
+
+<div id="translate_element"></div>
+
+<script>
+
+// ======================================
+// RANDOM QUESTION SYSTEM
+// ======================================
+
+const questionPool = [
+
+    "Apa yang membuat kamu tertarik dengan dunia teknologi?",
+    "Bahasa pemrograman apa yang ingin kamu kuasai?",
+    "Apa pengalaman teknologi yang pernah kamu lakukan?",
+    "Bagaimana cara kamu menyelesaikan masalah yang sulit?",
+    "Apa tujuan terbesar kamu dalam dunia teknologi?",
+    "Jika membuat sebuah project, apa yang ingin kamu buat?",
+    "Apa pendapat kamu tentang perkembangan Artificial Intelligence?",
+    "Bagaimana kamu bekerja sama dalam sebuah tim?",
+    "Apa skill teknologi yang ingin kamu tingkatkan?",
+    "Apa kontribusi yang bisa kamu berikan untuk komunitas?",
+    "Mengapa keamanan digital penting menurut kamu?",
+    "Apa yang akan kamu lakukan ketika mengalami kegagalan project?",
+    "Apa target kamu dalam 6 bulan ke depan?",
+    "Tools teknologi apa yang sering kamu gunakan?",
+    "Menurut kamu, apa arti menjadi developer yang baik?"
+
+];
+
+function shuffle(array) {
+
+    let arr = [...array];
+
+    for (let i = arr.length - 1; i > 0; i--) {
+
+        let j = Math.floor(Math.random() * (i + 1));
+
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+
+    }
+
+    return arr;
+}
+
+const selectedQuestions = shuffle(questionPool).slice(0,5);
+
+const questionContainer = document.getElementById("questions");
+
+selectedQuestions.forEach((question,index) => {
+
+    const box = document.createElement("div");
+    box.className = "question-box";
+
+    const number = document.createElement("div");
+    number.className = "question-number";
+    number.textContent = "QUESTION 0" + (index+1);
+
+    const title = document.createElement("p");
+    title.textContent = question;
+
+    const answer = document.createElement("textarea");
+    answer.placeholder = "Tulis jawaban kamu...";
+    answer.required = true;
+    answer.dataset.question = question;
+
+    box.append(number,title,answer);
+
+    questionContainer.appendChild(box);
+
+});
+
+
+// ======================================
+// STEP NAVIGATION
+// ======================================
+
+function showStep(step) {
+
+    document.querySelectorAll(".step").forEach(el => {
+        el.classList.add("hidden");
+    });
+
+    document.getElementById("step"+step)
+    .classList.remove("hidden");
+
+    document.getElementById("progressText").textContent =
+    "Step "+step+" of 3";
+
+    document.getElementById("progressBar").style.width =
+    (step/3*100)+"%";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+function nextStep(current) {
+
+    const currentStep = document.getElementById("step"+current);
+
+    const inputs = currentStep.querySelectorAll(
+        "input, select, textarea"
+    );
+
+    for(let input of inputs) {
+
+        if(!input.checkValidity()) {
+
+            input.reportValidity();
+            return;
+
+        }
+
+    }
+
+    if(current === 2 &&
+    !document.querySelector('input[name="field"]:checked')) {
+
+        alert("Silakan pilih bidang teknologi terlebih dahulu.");
+        return;
+
+    }
+
+    showStep(current+1);
+
+}
+
+function prevStep(current) {
+
+    showStep(current-1);
+
+}
+
+
+// ======================================
+// REGISTRATION SUBMIT
+// ======================================
+
+document.getElementById("registrationForm")
+.addEventListener("submit",function(e) {
+
+    e.preventDefault();
+
+    if(!this.checkValidity()) {
+
+        this.reportValidity();
+        return;
+
+    }
+
+    const name = document.getElementById("name").value.trim();
+
+    const username = document.getElementById("username").value.trim();
+
+    const age = document.getElementById("age").value;
+
+    const city = document.getElementById("city").value.trim();
+
+    const phone = document.getElementById("phone").value.trim();
+
+    const field = document.querySelector(
+        'input[name="field"]:checked'
+    ).value;
+
+    const experience = document.getElementById("experience").value;
+
+    const device = document.getElementById("device").value;
+
+    const reason = document.getElementById("reason").value.trim();
+
+    const rules = document.getElementById("rules").value;
+
+    if(rules !== "Ya, bersedia") {
+
+        alert("Kamu harus menyetujui peraturan komunitas.");
+        return;
+
+    }
+
+    if(!document.getElementById("agreement").checked) {
+
+        alert("Kamu harus menyetujui seluruh persyaratan.");
+        return;
+
+    }
+
+    const summary = document.getElementById("summary");
+
+    summary.innerHTML = "";
+
+    const data = [
+
+        ["Nama",name],
+        ["Username",username],
+        ["Usia",age],
+        ["Kota",city],
+        ["WhatsApp",phone],
+        ["Bidang",field],
+        ["Pengalaman",experience],
+        ["Perangkat",device],
+        ["Alasan bergabung",reason],
+        ["Persetujuan aturan",rules]
+
+    ];
+
+    data.forEach(([label,value]) => {
+
+        const p = document.createElement("p");
+
+        const strong = document.createElement("strong");
+
+        strong.textContent = label+": ";
+
+        p.append(
+            strong,
+            document.createTextNode(value || "-")
+        );
+
+        summary.appendChild(p);
+
+    });
+
+    selectedQuestions.forEach((question,index) => {
+
+        const p = document.createElement("p");
+
+        const strong = document.createElement("strong");
+
+        strong.textContent = "Q"+(index+1)+": ";
+
+        p.append(
+            strong,
+            document.createTextNode(question)
+        );
+
+        const answer = document.createElement("p");
+
+        answer.textContent = document.querySelectorAll(
+            "#questions textarea"
+        )[index].value;
+
+        summary.append(p,answer);
+
+    });
+
+    document.getElementById("registrationForm")
+    .classList.add("hidden");
+
+    document.getElementById("result")
+    .classList.remove("hidden");
+
+    document.getElementById("progressBar").style.width = "100%";
+
+    document.getElementById("progressText").textContent =
+    "Completed";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+
+// ======================================
+// EPSILON LANGUAGE SYSTEM
+// ======================================
+
+let englishMode = false;
+
+let detectedCountry = "ID";
+
+let translateReady = false;
+
+
+// Detect country from IP
+
+async function detectCountry() {
+
+    try {
+
+        const response = await fetch(
+            "https://ipapi.co/json/"
+        );
+
+        if(!response.ok) throw new Error("IP service unavailable");
+
+        const data = await response.json();
+
+        detectedCountry = data.country_code || "ID";
+
+        if(detectedCountry === "ID") {
+
+            setLanguage("id");
+
+        } else {
+
+            setLanguage("en");
+
+        }
+
+    } catch(error) {
+
+        console.log("IP detection unavailable. Default Indonesian.");
+
+        setLanguage("id");
+
+    }
+
+}
+
+
+// Google Translate initialization
+
+function googleTranslateElementInit() {
+
+    new google.translate.TranslateElement({
+
+        pageLanguage:"id",
+
+        includedLanguages:"id,en",
+
+        autoDisplay:false
+
+    },"translate_element");
+
+    translateReady = true;
+
+    if(englishMode) {
+
+        applyGoogleLanguage("en");
+
+    }
+
+}
+
+
+// Apply language
+
+function applyGoogleLanguage(language) {
+
+    const select = document.querySelector(".goog-te-combo");
+
+    if(!select) return;
+
+    select.value = language;
+
+    select.dispatchEvent(new Event("change"));
+
+}
+
+
+// Set language
+
+function setLanguage(language) {
+
+    englishMode = language === "en";
+
+    const button = document.getElementById("languageToggle");
+
+    button.textContent = englishMode
+        ? "ENGLISH MODE: ON"
+        : "ENGLISH MODE: OFF";
+
+    if(translateReady) {
+
+        applyGoogleLanguage(language);
+
+    }
+
+}
+
+
+// Manual language toggle
+
+function toggleLanguage() {
+
+    const newLanguage = englishMode ? "id" : "en";
+
+    setLanguage(newLanguage);
+
+}
+
+
+// Start language detection
+
+detectCountry();
+
+
+// ======================================
+// INITIALIZATION
+// ======================================
+
+showStep(1);
+
+</script>
+
+<script
+src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+
+</body>
+</html>
